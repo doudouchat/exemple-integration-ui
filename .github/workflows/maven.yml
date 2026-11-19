@@ -15,15 +15,15 @@ on:
       branch_authorization:
         description: 'Authorization branch'
         required: true
-        default: 'master'
+        default: 'oauth2'
       branch_gateway:
         description: 'Gateway branch'
         required: true
-        default: 'master'
+        default: 'oauth2'
       branch_ui:
         description: 'UI branch'
         required: true
-        default: 'master'
+        default: 'oauth2'
 concurrency:
   group: ${{ github.repository }}
   cancel-in-progress: false
