@@ -28,3 +28,49 @@ management:
    info:
       env: 
          enabled: true
+spring:
+   security:
+      oauth2:
+        authorizationserver:
+          client:
+            resource:
+              registration:
+                client-id: resource
+                client-secret: "{noop}secret_resource"
+                client-authentication-methods:
+                  - client_secret_basic
+                authorization-grant-types:
+                  - client_credentials
+            test_service:
+              registration:
+                client-id: test_service
+                client-secret: "{noop}secret_test_service"
+                client-authentication-methods:
+                  - client_secret_basic
+                authorization-grant-types:
+                  - client_credentials
+                scopes:
+                  - account:create
+                  - login:head
+                  - login:create
+                  - subscription:update
+                  - subscription:read
+                  - ROLE_APP
+            test_service_user:
+              registration:
+                client-id: test_service_user
+                client-authentication-methods:
+                  - client_secret_basic
+                authorization-grant-types:
+                  - authorization_code
+                redirect-uris:
+                  - http://localhost:8086/login/oauth2/code/exemple-user
+                scopes:
+                  - account:read
+                  - account:update
+                  - login:head
+                  - login:create
+                  - login:read
+                  - login:update
+                  - login:delete
+              require-proof-key: true
