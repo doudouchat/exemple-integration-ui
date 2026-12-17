@@ -4,7 +4,7 @@ import { AccountContext } from '../step-definitions/account.context';
 
 When('create account', { timeout: 10000 }, async function (this: AccountContext, account: string) {
     console.log('create account ' + account);
-    const response = await axios.post('http://localhost:8080/ExempleService/ws/v1/accounts',
+    const response = await axios.post('http://localhost:8084/ExempleService/ws/v1/accounts',
         JSON.parse(account),
         {
             headers: { 'app': 'test', 'version': 'v1', 'Authorization': 'Bearer ' + this.access_token }
@@ -15,7 +15,7 @@ When('create account', { timeout: 10000 }, async function (this: AccountContext,
 });
 
 Then('account is', async function (this: AccountContext, expectedAccount: string) {
-    const response = await axios.get(`http://localhost:8080/ExempleService/ws/v1/accounts/${this.id}`,
+    const response = await axios.get(`http://localhost:8084/ExempleService/ws/v1/accounts/${this.id}`,
         {
             headers: { 'app': 'test', 'version': 'v1', 'Authorization': 'Bearer ' + this.access_token }
         });

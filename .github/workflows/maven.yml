@@ -101,67 +101,7 @@ jobs:
            docker compose --env-file ./zookeeper.env up -d zookeeper
            ./wait-for-container-ready.sh exemple-zookeeper
            echo $(docker ps -f name=exemple-zookeeper --format "{{.Image}}") is ready!
-           docker container exec exemple-zookeeper ls -la          
-           docker container exec exemple-zookeeper bin/zkCli.sh create /authorization
-           docker container exec exemple-zookeeper bin/zkCli.sh create /authorization/resource
-           docker container exec exemple-zookeeper bin/zkCli.sh set /authorization/resource '{
-               "id": "resource",
-               "clientId": "resource",
-               "clientSecret": "{bcrypt}$2a$10$FTfSAcT9WVzgHIPqT6dGU.THUVQNReDhMXlB.aq1C8FCPPktD2.Lq",
-               "clientAuthenticationMethods": [
-                   "client_secret_basic"
-               ],
-               "authorizationGrantTypes": [
-                   "client_credentials"
-               ],
-               "requireAuthorizationConsent": false
-           }'
-           docker container exec exemple-zookeeper bin/zkCli.sh create /authorization/test_service
-           docker container exec exemple-zookeeper bin/zkCli.sh set /authorization/test_service '{
-               "id": "test_service",
-               "clientId": "test_service",
-               "clientSecret": "{bcrypt}$2a$10$FTfSAcT9WVzgHIPqT6dGU.THUVQNReDhMXlB.aq1C8FCPPktD2.Lq",
-               "clientAuthenticationMethods": [
-                   "client_secret_basic"
-               ],
-               "authorizationGrantTypes": [
-                   "client_credentials"
-               ],
-               "requireAuthorizationConsent": false,
-               "scopes": [
-                   "account:create",
-                   "login:head",
-                   "login:create",
-                   "subscription:update",
-                   "subscription:read",
-                   "ROLE_APP"
-               ]
-           }'
-           docker container exec exemple-zookeeper bin/zkCli.sh create /authorization/test_service_user
-           docker container exec exemple-zookeeper bin/zkCli.sh set /authorization/test_service_user '{
-               "id": "test_service_user",
-               "clientId": "test_service_user",
-               "authorizationGrantTypes": [
-                   "authorization_code",
-                   "refresh"
-               ],
-               "requireAuthorizationConsent": false,
-               "clientAuthenticationMethods": [
-                   "none"
-               ],
-               "redirectUris": [
-                   "http://xxx"
-               ],
-               "scopes": [
-                   "account:read",
-                   "account:update",
-                   "login:create",
-                   "login:update",
-                   "login:delete",
-                   "login:read",
-                   "login:head"
-               ]
-           }'
+           docker container exec exemple-zookeeper ls -la
            docker container exec exemple-zookeeper bin/zkCli.sh create /application
            docker container exec exemple-zookeeper bin/zkCli.sh create /application/test
            docker container exec exemple-zookeeper bin/zkCli.sh set /application/test '{
