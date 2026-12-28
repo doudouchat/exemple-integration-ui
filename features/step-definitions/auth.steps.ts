@@ -28,7 +28,7 @@ Given('delete username {string}', async (username: string) => {
     await client.execute('delete from test_authorization.login where username = ?', [username]);
     const row = (await client.execute('select id from test_service.account_username where username = ? and field = ?', [username, 'email'])).first();
     if (row) {
-        const id = row.getObject(0);
+        const id = row.id;
         await client.execute('delete from test_service.account where id = ?', [id]);
     }
     await client.execute('delete from test_service.account_username where username = ? and field = ?', [username, 'email']);
@@ -39,7 +39,7 @@ Given('get authorization to create account', async function (this: AccountContex
         new URLSearchParams({ grant_type: 'client_credentials', scope: 'ROLE_APP account:create login:create' }), {
         auth: {
             username: 'test_service',
-            password: 'secret'
+            password: 'secret_test_service'
         }
     });
     this.access_token = response.data.access_token;
@@ -81,7 +81,8 @@ Given('get access for username {string} and password {string}', async function (
                 client_id: 'test_service_user',
                 code_challenge: codeChallenge,
                 code_challenge_method: 'S256',
-                scope: 'account:read login:head login:read'
+                scope: 'account:read login:read',
+                redirect_uri: 'http://localhost:8086/login/oauth2/code/exemple-user'
             },
             maxRedirects: 0,
             validateStatus: function (status) {
@@ -99,10 +100,17 @@ Given('get access for username {string} and password {string}', async function (
         grant_type: 'authorization_code',
         code: code,
         code_verifier: codeVerifier,
-        client_id: 'test_service_user'
+        client_id: 'test_service_user',
+        redirect_uri: 'http://localhost:8086/login/oauth2/code/exemple-user'
     };
     const tokenResponse = await axios.post('http://localhost:8090/ExempleAuthorization/oauth/token',
-        new URLSearchParams(params)
+        new URLSearchParams(params),
+        {
+            auth: {
+                username: 'test_service_user',
+                password: 'secret_test_service_user'
+            }
+        }
     );
     this.access_token = tokenResponse.data.access_token;
     console.log('get authorization ' + tokenResponse.status + '  token ' + this.access_token);

@@ -105,7 +105,7 @@ services:
     - "JPDA_TRANSPORT=dt_socket"
     entrypoint: /usr/local/tomcat/bin/catalina.sh jpda run
     ports:
-    - 8080:8080
+    - 8084:8080
     - 5705:5705
     - 9080:8000
     volumes:
